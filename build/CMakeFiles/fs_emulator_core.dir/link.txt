@@ -1,0 +1,2 @@
+/usr/bin/ar qc libfs_emulator_core.a CMakeFiles/fs_emulator_core.dir/src/VirtualSystem.cpp.o CMakeFiles/fs_emulator_core.dir/src/Superblock.cpp.o CMakeFiles/fs_emulator_core.dir/src/RootDirectory.cpp.o CMakeFiles/fs_emulator_core.dir/src/BlockAllocator.cpp.o CMakeFiles/fs_emulator_core.dir/src/InodeAllocator.cpp.o CMakeFiles/fs_emulator_core.dir/src/BlockManager.cpp.o CMakeFiles/fs_emulator_core.dir/src/InodeManager.cpp.o CMakeFiles/fs_emulator_core.dir/src/Command.cpp.o CMakeFiles/fs_emulator_core.dir/src/MkdirCommand.cpp.o
+/usr/bin/ranlib libfs_emulator_core.a

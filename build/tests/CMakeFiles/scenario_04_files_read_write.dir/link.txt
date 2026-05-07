@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_04_files_read_write.dir/scenarios/scenario_04_files_read_write.cpp.o -o scenario_04_files_read_write  ../libfs_emulator_core.a

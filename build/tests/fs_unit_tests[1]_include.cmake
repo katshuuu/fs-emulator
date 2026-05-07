@@ -1,0 +1,5 @@
+if(EXISTS "/Users/katshu/FS-Emulator/build/tests/fs_unit_tests[1]_tests.cmake")
+  include("/Users/katshu/FS-Emulator/build/tests/fs_unit_tests[1]_tests.cmake")
+else()
+  add_test(fs_unit_tests_NOT_BUILT fs_unit_tests_NOT_BUILT)
+endif()

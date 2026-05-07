@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_01_new_image.dir/scenarios/scenario_01_new_image.cpp.o -o scenario_01_new_image  ../libfs_emulator_core.a

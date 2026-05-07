@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_06_remove.dir/scenarios/scenario_06_remove.cpp.o -o scenario_06_remove  ../libfs_emulator_core.a
