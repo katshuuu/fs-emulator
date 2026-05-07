@@ -168,4 +168,4 @@ CMake 3.10+
 cmake -S . -B build
 cmake --build build
 cd build && ./fsemu
-```
+```# fs-emulator
