@@ -62,24 +62,64 @@ build/fs_unit_tests
 
 ## Docker (чистое Linux-окружение)
 
+Многостадийный `Dockerfile`:
+- **builder** — Debian Bookworm, явные зависимости (`cmake`, `ninja`, `libcatch2-dev`, `libfltk1.3-dev`), сборка и `ctest`;
+- **runtime** — только бинарники `fsemu`, `fs_unit_tests`, `fsemu_gui` и runtime-библиотеки (без каталога `/tmp/build`).
+
+> GUI реализован на **FLTK** (не Qt). В контейнере доступен через X11 (`--gui`).
+
+### Быстрая демонстрация (для защиты)
+
+```bash
+./docker/demo.sh
+```
+
+Скрипт собирает образ, запускает Catch2-тесты и неинтерактивный сценарий CLI.
+
+### Ручные команды
+
 Сборка образа:
 ```bash
 docker build -t fs-emulator:latest .
 ```
 
-Проверка тестов Catch2 внутри контейнера:
+Тесты Catch2 внутри контейнера:
 ```bash
 docker run --rm fs-emulator:latest --test
+# или
+docker run --rm fs-emulator:latest --ctest
 ```
 
-Запуск CLI в интерактивном режиме:
+Интерактивный CLI:
 ```bash
 docker run --rm -it fs-emulator:latest
 ```
 
-Передача команд в CLI аргументами контейнера:
+Передача команд CLI аргументами (каждый аргумент — одна команда `fsemu`):
 ```bash
-docker run --rm fs-emulator:latest "create demo.fs 4" "touch hello.txt" "ls"
+docker run --rm fs-emulator:latest \
+  "create demo.fs 4" \
+  "mkdir docs" \
+  "touch docs/readme.txt" \
+  "ls" \
+  "pwd"
+```
+
+Сохранение образа ФС на хост (volume):
+```bash
+docker run --rm -v "$(pwd)/data:/data" fs-emulator:latest \
+  "create /data/demo.fs 4" "ls"
+```
+
+GUI (FLTK) через X11 на Linux-хосте:
+```bash
+xhost +local:docker
+docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix fs-emulator:latest --gui
+```
+
+Справка entrypoint:
+```bash
+docker run --rm fs-emulator:latest --help
 ```
 
 ## GUI: полное руководство

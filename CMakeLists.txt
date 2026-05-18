@@ -61,13 +61,13 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
-    find_package(Catch2 2 REQUIRED)
+    find_package(Catch2 CONFIG REQUIRED)
 
     add_executable(fs_unit_tests
         tests/catch2_data_models.cpp
     )
     target_include_directories(fs_unit_tests PRIVATE include)
-    target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2)
+    target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2WithMain)
 
     add_test(NAME fs_unit_tests COMMAND fs_unit_tests)
 endif()
