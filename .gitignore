@@ -1,0 +1,19 @@
+# Build
+build/
+
+# CTest
+Testing/
+
+# macOS
+.DS_Store
+
+# IDE
+*.code-workspace
+
+# Local FS images and sidecar metadata
+*.fs
+*.fs.*
+
+# Manual test host files
+host_*.txt
+demo_input.txt

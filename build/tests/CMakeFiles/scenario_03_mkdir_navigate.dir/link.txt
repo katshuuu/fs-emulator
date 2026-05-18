@@ -1,1 +1,0 @@
-/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_03_mkdir_navigate.dir/scenarios/scenario_03_mkdir_navigate.cpp.o -o scenario_03_mkdir_navigate  ../libfs_emulator_core.a

@@ -1,1 +1,0 @@
-/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_05_list_directory.dir/scenarios/scenario_05_list_directory.cpp.o -o scenario_05_list_directory  ../libfs_emulator_core.a

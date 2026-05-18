@@ -27,10 +27,7 @@ bool InodeManager::isUsed(uint32_t inode) const {
 
 const std::vector<bool>& InodeManager::getMap() const { return inodeMap; }
 
-void InodeManager::restoreMap(const std::vector<bool>& m) {
-    inodeMap = m;
-    totalInodes = inodeMap.size();
-}
+void InodeManager::restoreMap(const std::vector<bool>& m) { inodeMap = m; }
 
 bool InodeManager::save(const std::string& filename) {
     std::ofstream f(filename, std::ios::binary | std::ios::app);

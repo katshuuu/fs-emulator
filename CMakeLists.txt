@@ -1,10 +1,11 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.10)
 
 project(FS-Emulator LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+option(BUILD_GUI "Build FLTK GUI target" ON)
 
 set(FSEMU_CORE_SOURCES
     src/VirtualSystem.cpp
@@ -18,51 +19,55 @@ set(FSEMU_CORE_SOURCES
     src/MkdirCommand.cpp
 )
 
-add_library(fs_emulator_core STATIC ${FSEMU_CORE_SOURCES})
-target_include_directories(fs_emulator_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_compile_options(fs_emulator_core PRIVATE
-    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
-    $<$<CXX_COMPILER_ID:MSVC>:/W4>
+add_executable(fsemu
+    src/main.cpp
+    ${FSEMU_CORE_SOURCES}
 )
 
-add_executable(fsemu src/main.cpp)
-target_link_libraries(fsemu PRIVATE fs_emulator_core)
+target_include_directories(fsemu PRIVATE include)
+
 target_compile_options(fsemu PRIVATE
-    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
+    $<$<CXX_COMPILER_ID:GNU>:-Wall -Wextra -Wpedantic>
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
 )
 
-if(APPLE OR UNIX)
-    find_package(FLTK REQUIRED)
+if((APPLE OR UNIX) AND BUILD_GUI)
+    find_package(FLTK QUIET)
 
-    if(APPLE)
-        add_executable(fsemu_gui MACOSX_BUNDLE
-            src/gui_main_fltk.cpp
+    if(FLTK_FOUND)
+        if(APPLE)
+            add_executable(fsemu_gui MACOSX_BUNDLE
+                src/gui_main_fltk.cpp
+                ${FSEMU_CORE_SOURCES}
+            )
+        else()
+            add_executable(fsemu_gui
+                src/gui_main_fltk.cpp
+                ${FSEMU_CORE_SOURCES}
+            )
+        endif()
+
+        target_include_directories(fsemu_gui PRIVATE include ${FLTK_INCLUDE_DIR})
+        target_link_libraries(fsemu_gui PRIVATE ${FLTK_LIBRARIES})
+
+        target_compile_options(fsemu_gui PRIVATE
+            $<$<CXX_COMPILER_ID:GNU>:-Wall -Wextra -Wpedantic>
+            $<$<CXX_COMPILER_ID:MSVC>:/W4>
         )
     else()
-        add_executable(fsemu_gui
-            src/gui_main_fltk.cpp
-        )
+        message(WARNING "FLTK not found: target fsemu_gui will not be built")
     endif()
-
-    target_link_libraries(fsemu_gui PRIVATE fs_emulator_core ${FLTK_LIBRARIES})
-    target_include_directories(fsemu_gui PRIVATE include ${FLTK_INCLUDE_DIR})
-
-    target_compile_options(fsemu_gui PRIVATE
-        $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
-        $<$<CXX_COMPILER_ID:MSVC>:/W4>
-    )
 endif()
 
 include(CTest)
 if(BUILD_TESTING)
-    include(FetchContent)
-    FetchContent_Declare(
-        googletest
-        URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    find_package(Catch2 2 REQUIRED)
+
+    add_executable(fs_unit_tests
+        tests/catch2_data_models.cpp
     )
-    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-    FetchContent_MakeAvailable(googletest)
-    add_subdirectory(tests)
+    target_include_directories(fs_unit_tests PRIVATE include)
+    target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2)
+
+    add_test(NAME fs_unit_tests COMMAND fs_unit_tests)
 endif()

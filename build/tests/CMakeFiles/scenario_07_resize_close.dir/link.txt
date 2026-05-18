@@ -1,1 +1,0 @@
-/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/scenario_07_resize_close.dir/scenarios/scenario_07_resize_close.cpp.o -o scenario_07_resize_close  ../libfs_emulator_core.a

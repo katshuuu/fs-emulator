@@ -1,4 +1,4 @@
-# FS-Emulator — эмулятор файловой системы в одном файле
+# FS-Emulator — Эмулятор файловой системы в одном файле
 
 Учебный проект по дисциплине «Программирование корпоративных систем».  
 Реализует виртуальную файловую систему внутри одного файла-образа (MVP).
@@ -53,18 +53,33 @@ UML-first API и классы:
 cmake -S . -B build -DBUILD_TESTING=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
+```
 
-# Unit-тесты (GoogleTest) собираются в отдельную директорию:
-build/tests/fs_unit_tests
+Локальный запуск Catch2-юнит тестов:
+```bash
+build/fs_unit_tests
+```
 
-# Сценарные мини-программы:
-build/tests/scenario_01_new_image
-build/tests/scenario_02_open_restore
-build/tests/scenario_03_mkdir_navigate
-build/tests/scenario_04_files_read_write
-build/tests/scenario_05_list_directory
-build/tests/scenario_06_remove
-build/tests/scenario_07_resize_close
+## Docker (чистое Linux-окружение)
+
+Сборка образа:
+```bash
+docker build -t fs-emulator:latest .
+```
+
+Проверка тестов Catch2 внутри контейнера:
+```bash
+docker run --rm fs-emulator:latest --test
+```
+
+Запуск CLI в интерактивном режиме:
+```bash
+docker run --rm -it fs-emulator:latest
+```
+
+Передача команд в CLI аргументами контейнера:
+```bash
+docker run --rm fs-emulator:latest "create demo.fs 4" "touch hello.txt" "ls"
 ```
 
 ## GUI: полное руководство
@@ -168,4 +183,4 @@ CMake 3.10+
 cmake -S . -B build
 cmake --build build
 cd build && ./fsemu
-```# fs-emulator
+```

@@ -1,0 +1,10 @@
+.git
+.gitignore
+build
+Testing
+*.fs
+*.blkmap
+*.inomap
+*.super
+*.tree
+.DS_Store
