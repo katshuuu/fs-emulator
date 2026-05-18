@@ -49,11 +49,40 @@ if((APPLE OR UNIX) AND BUILD_GUI)
 
         target_include_directories(fsemu_gui PRIVATE include ${FLTK_INCLUDE_DIR})
         target_link_libraries(fsemu_gui PRIVATE ${FLTK_LIBRARIES})
+        if(APPLE)
+            target_link_libraries(fsemu_gui PRIVATE
+                "-framework CoreText"
+                "-framework CoreFoundation")
+        endif()
 
         target_compile_options(fsemu_gui PRIVATE
             $<$<CXX_COMPILER_ID:GNU>:-Wall -Wextra -Wpedantic>
             $<$<CXX_COMPILER_ID:MSVC>:/W4>
         )
+
+        set(FSEMU_UI_FONT "${CMAKE_SOURCE_DIR}/assets/fonts/GillSans.ttc")
+        if(NOT EXISTS "${FSEMU_UI_FONT}" AND APPLE)
+            set(FSEMU_SYSTEM_GILL "/System/Library/Fonts/Supplemental/GillSans.ttc")
+            if(EXISTS "${FSEMU_SYSTEM_GILL}")
+                set(FSEMU_UI_FONT "${FSEMU_SYSTEM_GILL}")
+            endif()
+        endif()
+        if(EXISTS "${FSEMU_UI_FONT}")
+            if(APPLE)
+                set_source_files_properties(${FSEMU_UI_FONT} PROPERTIES
+                    MACOSX_PACKAGE_LOCATION Resources/fonts)
+                target_sources(fsemu_gui PRIVATE ${FSEMU_UI_FONT})
+            endif()
+            add_custom_command(TARGET fsemu_gui POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E make_directory
+                    "$<TARGET_FILE_DIR:fsemu_gui>/assets/fonts"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${FSEMU_UI_FONT}"
+                    "$<TARGET_FILE_DIR:fsemu_gui>/assets/fonts/GillSans.ttc"
+                COMMENT "Copy GillSans.ttc next to fsemu_gui binary")
+        else()
+            message(WARNING "UI font not found: GillSans.ttc (place in assets/fonts/)")
+        endif()
     else()
         message(WARNING "FLTK not found: target fsemu_gui will not be built")
     endif()
