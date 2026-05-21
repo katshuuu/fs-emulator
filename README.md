@@ -63,7 +63,7 @@ build/fs_unit_tests
 ## Docker (чистое Linux-окружение)
 
 Многостадийный `Dockerfile`:
-- **builder** — Debian Bookworm, явные зависимости (`cmake`, `ninja`, `libcatch2-dev`, `libfltk1.3-dev`), сборка и `ctest`;
+- **builder** — Debian Bookworm, явные зависимости (`cmake`, `ninja`, `catch2`, `libfltk1.3-dev`), сборка и `ctest`;
 - **runtime** — только бинарники `fsemu`, `fs_unit_tests`, `fsemu_gui` и runtime-библиотеки (без каталога `/tmp/build`).
 
 > GUI реализован на **FLTK** (не Qt). В контейнере доступен через X11 (`--gui`).

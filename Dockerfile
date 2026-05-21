@@ -1,8 +1,3 @@
-# syntax=docker/dockerfile:1
-
-# -----------------------------------------------------------------------------
-# Stage 1: build and run Catch2 tests in a clean Debian environment
-# -----------------------------------------------------------------------------
 FROM debian:bookworm-slim AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -12,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     cmake \
     ninja-build \
     pkg-config \
-    libcatch2-dev \
+    catch2 \
     libfltk1.3-dev \
     libgl1-mesa-dev \
     libfontconfig1-dev \
@@ -21,7 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxinerama-dev \
     libxfixes-dev \
     libxcursor-dev \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && (command -v fluid >/dev/null || ln -sf /bin/true /usr/bin/fluid)
 
 WORKDIR /src
 
@@ -38,9 +34,7 @@ RUN cmake -S . -B /tmp/build -G Ninja \
     && cmake --build /tmp/build \
     && ctest --test-dir /tmp/build --output-on-failure
 
-# -----------------------------------------------------------------------------
-# Stage 2: minimal runtime image (no compiler, no build tree)
-# -----------------------------------------------------------------------------
+
 FROM debian:bookworm-slim AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive

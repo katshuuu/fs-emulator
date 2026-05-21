@@ -2,6 +2,7 @@
 
 #include "fsemulator/DirectoryEntry.h"
 #include "fsemulator/Inode.h"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <limits>

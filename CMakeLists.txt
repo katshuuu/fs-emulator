@@ -96,7 +96,12 @@ if(BUILD_TESTING)
         tests/catch2_data_models.cpp
     )
     target_include_directories(fs_unit_tests PRIVATE include)
-    target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2WithMain)
+    if(TARGET Catch2::Catch2WithMain)
+        target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2WithMain)
+    else()
+        target_compile_definitions(fs_unit_tests PRIVATE CATCH_CONFIG_MAIN)
+        target_link_libraries(fs_unit_tests PRIVATE Catch2::Catch2)
+    endif()
 
     add_test(NAME fs_unit_tests COMMAND fs_unit_tests)
 endif()
